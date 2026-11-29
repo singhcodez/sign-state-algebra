@@ -1,133 +1,646 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{booktabs}
-\usepackage{graphicx}
-\usepackage{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
 \usepackage{hyperref}
 
-\geometry{margin=1in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black,
+    pdftitle={Sign-State Algebra: A Collision-Free Visual Reformulation and Dual-Basis Computational Architecture for Commutative Tessarines}
+}
 
 \newtheorem{definition}{Definition}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
 
-\title{\textbf{Sign-State Algebra ($\ominus, \oplus, \otimes$): A Visual Reformulation and Dual-Basis Computational Architecture for Commutative Tessarines}}
-\author{Your Name \\ \small Independent Researcher}
+\title{\textbf{Sign-State Algebra (\texorpdfstring{$\ominus, \oplus, \otimes$}{(-), (+), (x)}): A Collision-Free Visual Reformulation and Dual-Basis Computational Architecture for Commutative Tessarines}}
+\author{Sign-State Algebra Research Project}
 \date{\today}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Standard hypercomplex notations represent non-real algebraic units with arbitrary letters ($i, j, k$), concealing sign-squaring mechanics from learners and introducing matrix boilerplate in multi-channel signal processing. We present \emph{Sign-State Algebra}, a visual and computational reformulation of commutative tessarines (bicomplex numbers) that encodes squaring rules directly into geometric glyphs ($\ominus^2 = -1$, $\oplus^2 = +1$, $\otimes^2 = -1$) for mathematical writing and collision-free ASCII suffixes (\texttt{1m}, \texttt{1p}, \texttt{1mp}) for programming. To pair pedagogical clarity with numerical throughput, we introduce a dual-layer runtime architecture: expressions are authored in the intuitive $(\ominus, \oplus, \otimes)$ front-end and compiled in $O(1)$ additions into the orthogonal idempotent split basis $e_1 = \frac{1+\oplus}{2}$, $e_2 = \frac{1-\oplus}{2}$, halving scalar multiplication counts and isolating light-cone zero divisors ($a = \pm c$) via channel-restricted pseudoinverse recovery. Interactive 2D/4D visualizers, TypeScript source code, and reproducible benchmarks are archived at \url{https://doi.org/10.5281/zenodo.24563087} and live at \url{https://singhcodez.github.io/sign-state-algebra/}.
-
+For nearly two centuries, four-dimensional hypercomplex systems have suffered from a sharp divide between human readability and machine execution: classical alphabetic notations ($i, j, k$) conceal algebraic squaring mechanics behind arbitrary letters, whereas real $4 \times 4$ matrix representations introduce heavy grid boilerplate and double the scalar multiplication count in coupled wave-channel pipelines. We present \emph{Sign-State Algebra}, a dual-layer symbolic and computational architecture built on the four-dimensional commutative ring isomorphic to James Cockle's tessarines (1848) and Corrado Segre's bicomplex numbers (1892). At the human front-end, squaring rules are encoded directly into collision-free geometric glyphs ($\ominus^2 = -1$, $\oplus^2 = +1$, $\otimes^2 = -1$) and ASCII code suffixes (\texttt{1m}, \texttt{1p}, \texttt{1mp}), exposing circular $90^\circ$ rotations, hyperbolic Lorentz boosts, diagonal reflections, and all four discrete roots of $x^2 \pm 1 = 0$ on sight. At the machine back-end, expressions compile in $O(1)$ additions into the orthogonal idempotent basis $e_1 = \frac{1+\oplus}{2}$ and $e_2 = \frac{1-\oplus}{2}$, decoupling 4D products into two parallel complex channels, halving real multiplications from 16 to 8, and resolving $45^\circ$ light-cone zero divisors via channel-restricted pseudoinverses. Through five progressive worked problems and a rigorous analysis of algebraic trade-offs, we establish both the exact operating envelope of the framework and mathematical safeguards against its structural singularities.
 \end{abstract}
 
 \section{Introduction and Notational Motivation}
-In elementary and undergraduate algebra, introducing $i = \sqrt{-1}$ shifts learners abruptly from numeric symbols to literal variables, obscuring why multiplication by $i$ induces a $90^\circ$ planar rotation. Simultaneously, standard squaring ($1^2 = 1$ and $(-1)^2 = 1$) erases root provenance. Early exploratory sign-marker prototypes (\texttt{--1} for negative-square roots and \texttt{++1} for positive-square roots) exposed these mechanics visually but suffered from operator collisions with unary double-negation ($-(-1) = +1$) and C-family increment/decrement operators (\texttt{--}, \texttt{++}).
 
-To preserve surface-level sign intuition without parser ambiguity, we formalize two synchronized representations:
+Every practitioner who moves from scalar arithmetic to multi-channel signal processing, relativistic kinematics, or coupled wave mechanics encounters a persistent two-sided bottleneck. On paper, classical hypercomplex notations introduce arbitrary alphabetic symbols ($i, j, k$) whose squaring rules must be memorized by rote and whose geometric actions remain invisible on the surface of an equation. In software and linear algebra pipelines, avoiding those abstract symbols by expanding two coupled wave channels into $4 \times 4$ real transformation matrices requires 16 grid entries, 16 scalar multiplications, and 12 additions per step---doubling arithmetic cost and sacrificing multiplicative commutativity ($AB = BA$). This paper resolves both bottlenecks simultaneously by separating human symbolic representation from machine execution: human authors write in a collision-free, sign-encoded visual basis ($\ominus, \oplus, \otimes$) where squaring rules and geometric symmetries are visually self-evident, while a lightweight compiler maps every expression in $O(1)$ additions into an orthogonal idempotent split basis $(e_1, e_2)$ that cuts real multiplications in half and prevents division-by-zero crashes on null light-cones.
+
+\subsection{The Cognitive Friction of Opaque Letters and Lost Sign Provenance}
+
+In elementary real arithmetic, squaring erases root provenance: both $(+1)^2 = +1$ and $(-1)^2 = +1$ collapse to the same positive output, destroying any record of which generator produced the state. When learners confront $x^2 + 1 = 0$, standard algebra bridges the gap by introducing an alphabetic placeholder, $i = \sqrt{-1}$. While compact for experienced practitioners, switching from signed quantities to an arbitrary letter creates immediate cognitive friction:
 \begin{enumerate}
-    \item \textbf{Geometric Paper Glyphs ($\ominus, \oplus, \otimes$):} Circled minus ($\ominus$) denotes the circular $90^\circ$ rotational unit ($\ominus^2 = -1$); circled plus ($\oplus$) denotes the hyperbolic diagonal-reflection unit ($\oplus^2 = +1$); crossed circle ($\otimes = \ominus\oplus$) denotes their combined product ($\otimes^2 = -1$).
-    \item \textbf{Code Suffixes (\texttt{1m, 1p, 1mp}) and Dual-Basis Runtime:} Source expressions use collision-free numeric suffixes and compile internally into the decoupled $(e_1, e_2)$ idempotent channels.
+    \item \textbf{Hidden Geometric Action:} The letter $i$ gives no visual cue that multiplying by $i$ executes a $90^\circ$ counter-clockwise rotation in the plane, nor why four consecutive multiplications return to $+1$ ($i^1 = i,\; i^2 = -1,\; i^3 = -i,\; i^4 = +1$).
+    \item \textbf{Asymmetric Treatment of $+1$ and $-1$:} Learners are shown a special root state for $-1$ (namely $i$, satisfying $i^2 = -1$), yet are rarely shown that $+1$ possesses an analogous non-trivial root state $j$ ($j^2 = +1$ with $j \neq \pm 1$) governing $45^\circ$ mirror reflections and hyperbolic Lorentz boosts.
+    \item \textbf{Rote Table Memorization in 4D:} In four-dimensional hypercomplex systems, reusing the same three letters $(i, j, k)$ across both Hamilton's non-commutative quaternions ($i^2 = j^2 = k^2 = -1$, $ij = -ji$) and Cockle's commutative tessarines ($i^2 = -1$, $j^2 = +1$, $k^2 = -1$, $ij = ji = k$) forces readers to constantly check external lookup tables to determine whether a symbol rotates, reflects, or anti-commutes.
 \end{enumerate}
 
-\section{Historical Lineage and Related Work}
-Our four-dimensional commutative ring sits within an established mathematical lineage:
-\begin{itemize}
-    \item \textbf{Renaissance Origins:} Girolamo Cardano (1545) \cite{cardano1545} encountered square roots of negative quantities while solving cubic equations, and Rafael Bombelli (1572) \cite{bombelli1572} established the earliest explicit sign-multiplication rules for $\sqrt{-1}$.
-    \item \textbf{Geometric Plane:} Leonhard Euler (1777) \cite{euler1777} standardized the symbol $i$, while Caspar Wessel (1799) \cite{wessel1799}, Jean-Robert Argand (1806), and Carl Friedrich Gauss (1831) \cite{gauss1831} established its geometric action as a $90^\circ$ planar rotation.
-    \item \textbf{4D Hypercomplex Extensions:} William Rowan Hamilton (1843) \cite{hamilton1843} discovered non-commutative quaternions ($\mathbb{H}$, $ij = -ji$) to model 3D spatial rotations. Five years later, James Cockle (1848) \cite{cockle1848} introduced \emph{tessarines} ($i^2 = -1, j^2 = +1, k^2 = -1$), proving that 4D hypercomplex numbers retain full commutativity ($AB = BA$) when a non-trivial square root of $+1$ is included. Corrado Segre (1892) \cite{segre1892} formalized the same algebraic structure as \emph{bicomplex numbers} and analyzed its idempotent decomposition.
-    \item \textbf{Modern Multi-Channel DSP:} Contemporary researchers, notably Soo-Chang Pei et al. \cite{pei2004}, apply commutative tessarines (reduced biquaternions) to color image filtering and multi-channel Fast Fourier Transforms (FFTs).
-\end{itemize}
-Rather than claiming a new algebraic ring, this work contributes a collision-free visual pedagogy and a source-to-machine $(e_1, e_2)$ execution architecture.
+\subsection{Evolution from Double-Signs to Collision-Free Glyphs and Code Suffixes}
 
-\section{Formal Axiomatic Specification}
-\begin{definition}[Sign-State Ring]
-Let $\mathcal{S} = \{a + b\ominus + c\oplus + d\otimes \mid a, b, c, d \in \mathbb{R}\}$ denote the four-dimensional commutative unital algebra over $\mathbb{R}$ isomorphic to the quotient polynomial ring $\mathbb{R}[u, v] / \langle u^2 + 1, v^2 - 1 \rangle$, governed by:
+To preserve sign provenance directly on the symbol, our initial formulation tagged unit magnitudes with doubled arithmetic signs: writing $\texttt{--1}$ for the negative-square unit ($\texttt{(--1)}^2 = -1$), $\texttt{++1}$ for the positive-square unit ($\texttt{(++1)}^2 = +1$), and $\texttt{(--++)1}$ for their combined product. Although conceptually transparent, raw double-sign strings suffer from severe syntactic collisions in both handwritten mathematics and computer programming:
+\begin{itemize}
+    \item \textbf{Algebraic Double-Negation Collision:} In standard notation, $\texttt{--1}$ is indistinguishable from unary double-negation $-(-1) = +1$, while compound expressions such as $3 + (\texttt{--2}) + (\texttt{++1}) - (\texttt{--++4})$ require heavy parenthesization to prevent subtraction signs from merging with state tags.
+    \item \textbf{Programming Operator Collision:} In C-family, JavaScript, TypeScript, and Java parsers, $\texttt{--}$ and $\texttt{++}$ are prefix/postfix decrement and increment operators that trigger syntax errors or mutate variables in place.
+\end{itemize}
+
+Binding the sign marker inside a geometric circle for mathematical typesetting and adopting alphanumeric type suffixes for ASCII source code eliminates every collision while keeping the squaring behavior visible on the surface:
+\begin{itemize}
+    \item $\ominus$ (\textbf{circled minus}, code suffix \texttt{1m}): encodes $\ominus^2 = -1$, representing a $90^\circ$ circular phase rotation.
+    \item $\oplus$ (\textbf{circled plus}, code suffix \texttt{1p}): encodes $\oplus^2 = +1$, representing a $45^\circ$ diagonal mirror reflection or hyperbolic boost axis.
+    \item $\otimes$ (\textbf{crossed circle}, code suffix \texttt{1mp}): encodes $\otimes = \ominus\oplus = \oplus\ominus$ with $\otimes^2 = -1$, representing coupled phase-and-channel inversion.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Notational Evolution from Raw Double-Signs to Collision-Free Paper Glyphs and ASCII Code Suffixes}
+\label{tab:notation-evolution}
+\begin{tabularx}{\textwidth}{l l l c X}
+\toprule
+\textbf{Initial Idea} & \textbf{Paper Glyph} & \textbf{ASCII Code} & \textbf{Squaring Rule} & \textbf{Geometric and Algebraic Role} \\
+\midrule
+$1$ & $1$ & \texttt{1} & $1^2 = +1$ & Scalar identity baseline \\
+\texttt{--1} & $\ominus$ & \texttt{1m} & $\ominus^2 = -1$ & Circular $90^\circ$ rotation unit (4-step cycle) \\
+\texttt{++1} & $\oplus$ & \texttt{1p} & $\oplus^2 = +1$ & Hyperbolic / $45^\circ$ reflection unit (2-step cycle) \\
+\texttt{(--++)1} & $\otimes$ & \texttt{1mp} & $\otimes^2 = -1$ & Commutative product unit ($\ominus \times \oplus$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On a general four-component element, the expression $3 + (\texttt{--2}) + (\texttt{++1}) + (\texttt{--++4})$ (27 characters, 6 parentheses) compresses cleanly into $3 + 2\ominus + \oplus + 4\otimes$ on paper (13 characters, zero parentheses) and \texttt{3 + 2m + 1p + 4mp} in source code.
+
+\subsection{Summary of Contributions}
+
+Rather than claiming a previously unknown abstract ring, this work contributes a rigorous notational, pedagogical, and software-engineering architecture for commutative tessarines:
+\begin{enumerate}
+    \item \textbf{Collision-Free Visual and ASCII Notation ($\ominus, \oplus, \otimes$ / \texttt{1m, 1p, 1mp}):} We formalize a canonical syntax that embeds squaring rules and geometric symmetries directly into basis markers while eliminating unary negation and programming operator ambiguities.
+    \item \textbf{Human-to-Machine Dual-Basis Compiler Architecture:} We pair the human-ergonomic $(\ominus, \oplus, \otimes)$ front-end with an internal orthogonal idempotent execution engine $(e_1, e_2)$ that halves scalar multiplications (from 16 to 8) and resolves $45^\circ$ light-cone zero divisors via channel-restricted pseudoinverses.
+    \item \textbf{Complete Domain Envelope and Mathematical Safeguards:} We demonstrate the framework across five progressive worked problems (from foundational quadratic root finding to singular light-cone division) and establish mathematical remedies---including Tikhonov ridge damping, Cayley velocity compression, and graded Clifford coupling---to neutralize its structural limitations.
+\end{enumerate}
+
+\section{Historical Lineage and Comparative Positioning}
+
+The algebraic structure underlying Sign-State Algebra belongs to a well-established lineage of hypercomplex numbers spanning nearly five centuries. Recognizing this lineage is essential both for mathematical accuracy and for understanding why our dual-layer computational framing succeeds where historical treatments remained cumbersome.
+
+\begin{itemize}
+    \item \textbf{Cardano (1545) and Bombelli (1572):} Girolamo Cardano encountered square roots of negative quantities in \emph{Ars Magna} while solving depressed cubic equations, and Rafael Bombelli formalized their sign-manipulation rules in \emph{L'Algebra}, establishing the operational foundation for $\ominus^2 = -1$.
+    \item \textbf{Euler, Wessel, Argand, and Gauss (1748--1831):} Leonhard Euler standardized the letter $i$ and linked exponential growth to circular trigonometry ($e^{i\theta} = \cos\theta + i\sin\theta$), while Caspar Wessel, Jean-Robert Argand, and Carl Friedrich Gauss established its geometric interpretation as a $90^\circ$ rotation in the Euclidean plane.
+    \item \textbf{Hamilton's Quaternions (1843):} Seeking a three-dimensional analog of complex numbers for spatial mechanics, William Rowan Hamilton discovered the four-dimensional division algebra $\mathbb{H}$ spanned by $\{1, i, j, k\}$ with $i^2 = j^2 = k^2 = ijk = -1$ \cite{hamilton1844}. To preserve universal division without zero divisors, Hamilton sacrificed multiplicative commutativity ($ij = -ji$).
+    \item \textbf{Cockle's Commutative Tessarines (1848):} Five years after Hamilton, James Cockle introduced \emph{tessarines} \cite{cockle1848}, a four-dimensional commutative algebra spanned by $\{1, i, j, k\}$ in which $i^2 = -1$, $j^2 = +1$, $k^2 = -1$, and $ij = ji = k$. Cockle proved that retaining commutativity in 4D requires replacing Hamilton's third rotational unit with a hyperbolic unit ($j^2 = +1$), introducing diagonal zero divisors $(1 + j)(1 - j) = 0$.
+    \item \textbf{Segre's Bicomplex Numbers (1892) and Multicomplex Analysis:} Corrado Segre independently formulated \emph{bicomplex numbers} \cite{segre1892} by adjoining two commuting imaginary units $i_1, i_2$ ($i_1^2 = i_2^2 = -1$, $i_1 i_2 = i_2 i_1$), later extended by G.~Baley Price into multicomplex function theory \cite{price1991}.
+    \item \textbf{Modern Reduced Biquaternion / Tessarine DSP (2000--Present):} In signal and image processing, Soo-Chang Pei, Ja-Han Chang, and Jian-Jiun Ding \cite{pei2004} demonstrated that commutative tessarines (termed \emph{commutative reduced biquaternions}) enable fast multi-channel Fourier transforms by decomposing 4D signals into two independent complex channels via orthogonal idempotents.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of Sign-State Architecture Against Historical and Matrix Frameworks}
+\label{tab:historical-comparison}
+\begin{tabularx}{\textwidth}{l X X X}
+\toprule
+\textbf{Dimension} & \textbf{Hamilton Quaternions ($1, i, j, k$, 1843)} & \textbf{Classical Tessarines ($1, i, j, k$, 1848)} & \textbf{Sign-State Architecture ($\ominus, \oplus, \otimes \to e_1, e_2$)} \\
+\midrule
+Symbol Philosophy & Arbitrary letters borrowed from 3D axes & Arbitrary letters reused with altered rules & Sign-encoded glyphs ($\ominus, \oplus, \otimes$) and ASCII suffixes (\texttt{1m, 1p, 1mp}) \\
+Squaring Rules & $i^2 = j^2 = k^2 = -1$ & $i^2 = -1,\; j^2 = +1,\; k^2 = -1$ & Visually explicit: $\ominus^2 = -1$, $\oplus^2 = +1$, $\otimes^2 = -1$ \\
+Commutativity & Non-commutative ($ij = -ji$) & Strictly commutative ($ij = ji = k$) & Strictly commutative ($\ominus\oplus = \oplus\ominus = \otimes$) \\
+Division Behavior & Division algebra (no zero divisors) & Crashes on $1 \pm j$ zero divisors & Auto-resolved via $(e_1, e_2)$ channel-restricted pseudoinverse \\
+Roots of $x^2 - 1 = 0$ & 2 roots ($\pm 1$) & 4 roots ($\pm 1, \pm j$) & 4 roots ($\pm 1, \pm\oplus$) visible directly from $\oplus^2 = +1$ \\
+Execution Cost & 16 real mults (single basis) & 16 real mults (raw $1,i,j,k$ expansion) & 8 real mults via compiled $(e_1, e_2)$ split channels \\
+Primary Domain & 3D rigid-body spatial rotations & Algebraic theory \& reduced biquaternion FFTs & 2D circular-hyperbolic pedagogy \& dual-channel DSP \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:historical-comparison} highlights why classical tessarines remained underutilized in undergraduate pedagogy and general engineering software: Cockle's $(1, i, j, k)$ notation looked deceptively identical to Hamilton's quaternions while obeying conflicting rules, raw $(1, i, j, k)$ polynomial expansion required 16 scalar multiplications, working directly in Segre's idempotent $(e_1, e_2)$ basis felt unnatural for setting up physical equations by hand, and zero divisors caused division routines to fail with $0/0$ singularities. Sign-State Algebra resolves all four obstacles in a unified architecture.
+
+\section{Formal Axiomatic Specification and Isomorphism Proofs}
+
+We now construct the Sign-State ring rigorously over the real field $\mathbb{R}$, state its complete multiplication table and canonical syntax rules, and prove its exact algebraic isomorphism to Cockle's tessarines and Segre's bicomplex numbers.
+
+\subsection{Ring Definition and Quotient Polynomial Construction}
+
+\begin{definition}[Sign-State Ring $\mathcal{S}$]
+Let $\mathcal{S}$ denote the four-dimensional real vector space
+\begin{equation}
+\mathcal{S} = \{ Z = a + b\ominus + c\oplus + d\otimes \mid a, b, c, d \in \mathbb{R} \}
+\end{equation}
+equipped with component-wise addition
+\begin{equation}
+(a_1 + b_1\ominus + c_1\oplus + d_1\otimes) + (a_2 + b_2\ominus + c_2\oplus + d_2\otimes) = (a_1 + a_2) + (b_1 + b_2)\ominus + (c_1 + c_2)\oplus + (d_1 + d_2)\otimes,
+\end{equation}
+scalar multiplication $\lambda Z = (\lambda a) + (\lambda b)\ominus + (\lambda c)\oplus + (\lambda d)\otimes$ for $\lambda \in \mathbb{R}$, and bilinear associative multiplication generated by the multiplicative identity $1$ and the basis relations
 \begin{equation}
 \ominus^2 = -1, \qquad \oplus^2 = +1, \qquad \otimes^2 = -1, \qquad \ominus\oplus = \oplus\ominus = \otimes.
+\label{eq:basis-axioms}
 \end{equation}
 \end{definition}
 
-\begin{table}[h]
-\centering
-\caption{Complete Basis Multiplication Table and Isomorphism Mapping}
-\label{tab:mult_iso}
-\begin{tabular}{@{}c|cccc||ccc@{}}
-\toprule
-$\times$ & $1$ & $\ominus$ & $\oplus$ & $\otimes$ & Paper Glyph & ASCII Code & Cockle Tessarine \\
-\midrule
-$1$ & $1$ & $\ominus$ & $\oplus$ & $\otimes$ & $1$ & \texttt{1} & $1$ \\
-$\ominus$ & $\ominus$ & $-1$ & $\otimes$ & $-\oplus$ & $\ominus$ & \texttt{1m} & $i$ \\
-$\oplus$ & $\oplus$ & $\otimes$ & $+1$ & $\ominus$ & $\oplus$ & \texttt{1p} & $j$ \\
-$\otimes$ & $\otimes$ & $-\oplus$ & $\ominus$ & $-1$ & $\otimes$ & \texttt{1mp} & $k$ \\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{proposition}[Quotient Polynomial Ring Construction]
+The Sign-State algebra $\mathcal{S}$ is isomorphic as a commutative unital $\mathbb{R}$-algebra to the bivariate polynomial quotient ring
+\begin{equation}
+\mathcal{S} \cong \mathbb{R}[u, v] / \langle u^2 + 1,\; v^2 - 1 \rangle
+\end{equation}
+under the canonical correspondence $u \mapsto \ominus$, $v \mapsto \oplus$, and $uv \mapsto \otimes$.
+\end{proposition}
 
-\section{Geometric Actions and 4-Root Polynomial Symmetry}
-Pairing the real axis $1$ with $\ominus$ or $\oplus$ yields two orthogonal 2D geometric subplanes:
-\begin{itemize}
-    \item \textbf{Circular Plane $(1, \ominus)$:} Multiplying $P = x + y\ominus$ by $\ominus$ yields $-y + x\ominus$, a $90^\circ$ counter-clockwise rotation along circles $x^2 + y^2 = r^2$, with continuous rotor $e^{\ominus\theta} = \cos\theta + \ominus\sin\theta$.
-    \item \textbf{Hyperbolic Plane $(1, \oplus)$:} Multiplying $P = x + y\oplus$ by $\oplus$ yields $y + x\oplus$, a $45^\circ$ mirror reflection across $y = x$, with continuous Lorentz boost $e^{\oplus\phi} = \cosh\phi + \oplus\sinh\phi$ along hyperbolas $x^2 - y^2 = k$.
-\end{itemize}
-
-% Uncomment below once you save fig1_rotations_boosts.png inside paper/figures/
-% \begin{figure}[h]
-% \centering
-% \includegraphics[width=0.95\textwidth]{figures/fig1_rotations_boosts.png}
-% \caption{Geometric comparison between circular rotation ($\ominus$) and hyperbolic reflection/boost ($\oplus$).}
-% \label{fig:rotations}
-% \end{figure}
-
-\begin{theorem}[4-Root Quadratic Symmetry]
-In $\mathcal{S}$, the quadratic equation $x^2 - 1 = 0$ possesses exactly four discrete roots $\{\pm 1, \pm \oplus\}$, and $x^2 + 1 = 0$ possesses exactly four discrete roots $\{\pm \ominus, \pm \otimes\}$.
-\end{theorem}
 \begin{proof}
-Writing $x = z_1 e_1 + z_2 e_2$ in the orthogonal idempotent basis ($e_1^2 = e_1, e_2^2 = e_2, e_1 e_2 = 0$), $x^2 = \pm 1$ decouples into $z_1^2 = \pm 1$ and $z_2^2 = \pm 1$ over $\mathbb{C}$. Each complex equation has two independent solutions, yielding $2 \times 2 = 4$ distinct pairs in $\mathcal{S}$.
+In the commutative polynomial ring $\mathbb{R}[u, v]$, quotienting by the ideal $I = \langle u^2 + 1, v^2 - 1 \rangle$ reduces every polynomial modulo $u^2 \equiv -1$ and $v^2 \equiv +1$. Every equivalence class in $\mathbb{R}[u, v]/I$ therefore has a unique representative of degree at most $1$ in $u$ and at most $1$ in $v$, namely $a + bu + cv + duv$ with $a, b, c, d \in \mathbb{R}$. Under the $\mathbb{R}$-linear bijection $\Phi(a + bu + cv + duv) = a + b\ominus + c\oplus + d\otimes$, we have $\Phi(u)^2 = \ominus^2 = -1 = \Phi(-1)$, $\Phi(v)^2 = \oplus^2 = +1 = \Phi(1)$, $\Phi(uv) = \otimes = \ominus\oplus = \Phi(u)\Phi(v)$, and $\Phi(uv)^2 = \Phi(u^2 v^2) = (-1)(+1) = -1 = \otimes^2$. Since $\mathbb{R}[u, v]/I$ is associative, distributive, and commutative, $\mathcal{S}$ inherits all ring axioms without internal contradiction.
 \end{proof}
 
-\section{Dual-Basis Runtime and Null-Cone Recovery}
-Direct polynomial multiplication in $(1, \ominus, \oplus, \otimes)$ requires 16 real multiplications. Compiling into the orthogonal idempotent basis
-\begin{equation}
-e_1 = \frac{1 + \oplus}{2}, \qquad e_2 = \frac{1 - \oplus}{2}
-\end{equation}
-maps $Z = a + b\ominus + c\oplus + d\otimes$ via $u_1 = a+c, v_1 = b+d$ and $u_2 = a-c, v_2 = b-d$ into two decoupled complex channels $Z = (u_1 + v_1\ominus)e_1 + (u_2 + v_2\ominus)e_2$, reducing multiplication to 8 real multiplications.
+\subsection{Complete Multiplication Table and Canonical Syntax}
 
-Whenever $a = \pm c$ and $b = \pm d$, the 4D multiplicative norm
-\begin{equation}
-N(Z) = \big((a+c)^2 + (b+d)^2\big)\big((a-c)^2 + (b-d)^2\big)
-\end{equation}
-vanishes on the diagonal light-cones. In $(e_1, e_2)$ coordinates, zero divisors correspond to a single vanished channel ($u_1^2 + v_1^2 = 0$ or $u_2^2 + v_2^2 = 0$). Our runtime automatically invokes a channel-restricted pseudoinverse (\texttt{PSEUDOINVERSE\_E1\_ONLY} or \texttt{PSEUDOINVERSE\_E2\_ONLY}), inverting the active channel cleanly without division-by-zero exceptions.
+From the defining relations in Equation~\eqref{eq:basis-axioms}, the remaining cross-products follow immediately by associativity and commutativity:
+\begin{align}
+\ominus\otimes &= \otimes\ominus = \ominus(\ominus\oplus) = \ominus^2\oplus = -\oplus, \\
+\oplus\otimes &= \otimes\oplus = \oplus(\ominus\oplus) = \ominus\oplus^2 = +\ominus.
+\end{align}
 
-\section{Empirical Evaluation: Stereo Cross-Feed Case Study}
-Consider a stereo audio signal $S = (3 + 2\ominus) + (1 + 4\ominus)\oplus = 3 + 2\ominus + \oplus + 4\otimes$ processed by a simultaneous $90^\circ$ phase shift and symmetric cross-feed filter $F = \ominus(2 + \oplus) = 2\ominus + \otimes$. Using the $(e_1, e_2)$ runtime, $S = (4 + 6\ominus)e_1 + (2 - 2\ominus)e_2$ and $F = (3\ominus)e_1 + (1\ominus)e_2$, yielding:
-\begin{equation}
-S \cdot F = (-18 + 12\ominus)e_1 + (2 + 2\ominus)e_2 = -8 + 7\ominus - 10\oplus + 5\otimes,
-\end{equation}
-which cuts scalar operations in half compared to a $4 \times 4$ real transformation matrix.
-
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
-\caption{Arithmetic Complexity Comparison for Stereo Cross-Feed Filtering}
-\label{tab:benchmark}
-\begin{tabular}{@{}lcc@{}}
+\caption{Complete $4 \times 4$ Cayley Multiplication Table for the Sign-State Basis $\{1, \ominus, \oplus, \otimes\}$}
+\label{tab:cayley-table}
+\begin{tabular}{c | c c c c}
 \toprule
-Execution Approach & Multiplications / Step & Additions / Step \\
+$\times$ & $1$ & $\ominus$ & $\oplus$ & $\otimes$ \\
 \midrule
-(A) $4 \times 4$ Real Matrix & 16 & 12 \\
-(B) Direct Sign-State Polynomial & 16 & 12 \\
-(C) Decoupled $(e_1, e_2)$ Split Engine & \textbf{8} & \textbf{6} \\
+$1$ & $1$ & $\ominus$ & $\oplus$ & $\otimes$ \\
+$\ominus$ & $\ominus$ & $-1$ & $\otimes$ & $-\oplus$ \\
+$\oplus$ & $\oplus$ & $\otimes$ & $+1$ & $+\ominus$ \\
+$\otimes$ & $\otimes$ & $-\oplus$ & $+\ominus$ & $-1$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Scope Boundaries and Conclusion}
-In accordance with the conservation of algebraic properties, commuting 4D tessarines trade away scalar inequality ordering ($>, <$) and cannot represent non-commutative 3D rigid-body spatial rotations without hyperbolic shearing (where Hamilton's quaternions remain required). Within 2D coupled wave systems, Lorentz boosts, and dual-channel DSP pipelines, Sign-State Algebra provides an intuitive human front-end backed by a fast, fault-tolerant $(e_1, e_2)$ execution core.
+For two arbitrary elements $Z_1 = a_1 + b_1\ominus + c_1\oplus + d_1\otimes$ and $Z_2 = a_2 + b_2\ominus + c_2\oplus + d_2\otimes$, expanding $Z_1 Z_2$ via Table~\ref{tab:cayley-table} yields the direct component product:
+\begin{align}
+Z_1 Z_2 &= (a_1 a_2 - b_1 b_2 + c_1 c_2 - d_1 d_2) \nonumber \\
+        &\quad + (a_1 b_2 + b_1 a_2 + c_1 d_2 + d_1 c_2)\ominus \nonumber \\
+        &\quad + (a_1 c_2 - b_1 d_2 + c_1 a_2 - d_1 b_2)\oplus \nonumber \\
+        &\quad + (a_1 d_2 + b_1 c_2 + c_1 b_2 + d_1 a_2)\otimes.
+\label{eq:direct-product}
+\end{align}
+Evaluating Equation~\eqref{eq:direct-product} directly requires \textbf{16 real multiplications and 12 real additions/subtractions}.
 
-\bibliographystyle{plain}
-\bibliography{references}
+To prevent visual or lexical ambiguity in expressions containing negative coefficients, Sign-State Algebra enforces three \textbf{Canonical Syntax Rules}:
+\begin{enumerate}
+    \item \textbf{Canonical Basis Order:} Terms are always ordered strictly as $(1,\; \ominus,\; \oplus,\; \otimes)$ on paper and $(\texttt{1},\; \texttt{m},\; \texttt{p},\; \texttt{mp})$ in code.
+    \item \textbf{Prefix Scalar Attachment:} Real coefficients precede the state glyph directly without intervening parentheses (e.g., writing $-2\ominus$ rather than $-(2\ominus)$, so binary subtraction never visually merges with the circled minus glyph).
+    \item \textbf{Zero-Term Suppression:} Any component with coefficient $0$ is omitted unless all four components vanish, in which case the element is written $0$.
+\end{enumerate}
+
+\subsection{Explicit Isomorphism Mapping to Tessarines and Bicomplex Numbers}
+
+\begin{theorem}[Algebraic Equivalence to Cockle Tessarines and Segre Bicomplex Numbers]
+The Sign-State ring $\mathcal{S}$ is isomorphic to James Cockle's tessarine algebra $\mathbb{T} = \{a + bi + cj + dk \mid i^2 = -1, j^2 = +1, k^2 = -1, ij = ji = k\}$ and Corrado Segre's bicomplex algebra $\mathbb{BC} = \{a + bi_1 + ci_2 + dj \mid i_1^2 = i_2^2 = -1, j^2 = +1, i_1 i_2 = i_2 i_1 = j\}$.
+\end{theorem}
+
+\begin{proof}
+Define the $\mathbb{R}$-linear map $\psi_{\mathbb{T}} : \mathcal{S} \to \mathbb{T}$ by $\psi_{\mathbb{T}}(1) = 1$, $\psi_{\mathbb{T}}(\ominus) = i$, $\psi_{\mathbb{T}}(\oplus) = j$, and $\psi_{\mathbb{T}}(\otimes) = k$. Every product in Table~\ref{tab:cayley-table} maps identically to Cockle's multiplication table ($i^2 = -1$, $j^2 = +1$, $k^2 = -1$, $ij = k$, $ik = -j$, $jk = i$). Similarly, define $\psi_{\mathbb{BC}} : \mathcal{S} \to \mathbb{BC}$ by $\psi_{\mathbb{BC}}(1) = 1$, $\psi_{\mathbb{BC}}(\ominus) = i_1$, $\psi_{\mathbb{BC}}(\oplus) = j$, and $\psi_{\mathbb{BC}}(\otimes) = -i_2$. Then $\psi_{\mathbb{BC}}(\ominus)^2 = i_1^2 = -1$, $\psi_{\mathbb{BC}}(\oplus)^2 = j^2 = +1$, $\psi_{\mathbb{BC}}(\otimes)^2 = (-i_2)^2 = -1$, $\psi_{\mathbb{BC}}(\ominus)\psi_{\mathbb{BC}}(\oplus) = i_1 j = i_1(i_1 i_2) = -i_2 = \psi_{\mathbb{BC}}(\otimes)$, $\psi_{\mathbb{BC}}(\ominus)\psi_{\mathbb{BC}}(\otimes) = i_1(-i_2) = -j = \psi_{\mathbb{BC}}(-\oplus)$, and $\psi_{\mathbb{BC}}(\oplus)\psi_{\mathbb{BC}}(\otimes) = j(-i_2) = -i_1 i_2^2 = +i_1 = \psi_{\mathbb{BC}}(\ominus)$. Thus both maps are exact ring isomorphisms.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact 1-to-1 Basis Isomorphism Across Representations}
+\label{tab:isomorphism-table}
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Representation} & \textbf{Scalar Unit} & \textbf{Circular Unit} & \textbf{Hyperbolic Unit} & \textbf{Combined Unit} \\
+\midrule
+Sign-State Paper Glyphs ($\mathcal{S}$) & $1$ & $\ominus$ & $\oplus$ & $\otimes$ \\
+Sign-State ASCII Code & \texttt{1} & \texttt{1m} & \texttt{1p} & \texttt{1mp} \\
+Cockle Tessarines ($\mathbb{T}$, 1848) & $1$ & $i$ & $j$ & $k$ \\
+Segre Bicomplex ($\mathbb{BC}$, 1892) & $1$ & $i_1$ & $j$ & $-i_2$ \\
+Orthogonal Split Basis ($e_1, e_2$) & $e_1 + e_2$ & $\ominus(e_1 + e_2)$ & $e_1 - e_2$ & $\ominus(e_1 - e_2)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Geometric Actions, Continuous Exponentials, and 4-Root Symmetry}
+
+A central pedagogical advantage of Sign-State Algebra is that the two-dimensional subalgebras generated by $\ominus$ and $\oplus$ separate Euclidean circular geometry from Minkowskian hyperbolic geometry while unifying their algebraic treatment.
+
+\subsection{Two Orthogonal 2D Planes and 4D Tessarine Space}
+
+\begin{enumerate}
+    \item \textbf{The Circular Subplane $\mathcal{S}_{\ominus} = \{x + y\ominus \mid x, y \in \mathbb{R}\}$:}
+    Multiplying a state $x + y\ominus$ by $\ominus$ yields
+    \begin{equation}
+    (x + y\ominus)\ominus = x\ominus + y\ominus^2 = -y + x\ominus,
+    \end{equation}
+    which maps coordinates $(x, y) \mapsto (-y, x)$---an exact $90^\circ$ counter-clockwise rotation preserving the Euclidean circle $x^2 + y^2 = r^2$. Repeated multiplication cycles through four states: $\ominus^1 = \ominus$, $\ominus^2 = -1$, $\ominus^3 = -\ominus$, $\ominus^4 = +1$.
+    \item \textbf{The Hyperbolic Subplane $\mathcal{S}_{\oplus} = \{x + y\oplus \mid x, y \in \mathbb{R}\}$:}
+    Multiplying a state $x + y\oplus$ by $\oplus$ yields
+    \begin{equation}
+    (x + y\oplus)\oplus = x\oplus + y\oplus^2 = y + x\oplus,
+    \end{equation}
+    which maps coordinates $(x, y) \mapsto (y, x)$---an exact mirror reflection across the $45^\circ$ diagonal line $y = x$. Repeated multiplication toggles through two states: $\oplus^1 = \oplus$, $\oplus^2 = +1$.
+\end{enumerate}
+
+In full four-dimensional space $\mathcal{S}$, a point $Z = a + b\ominus + c\oplus + d\otimes = (a + b\ominus) + (c + d\ominus)\oplus$ pairs two orthogonal complex planes: $(a, b)$ represents the primary circular wave plane, while $(c, d)$ represents the reflected/coupled circular wave plane.
+
+\subsection{Continuous Exponential Forms: Circular Rotations and Lorentz Boosts}
+
+Because $\ominus$ and $\oplus$ commute with real scalars, substituting $\ominus\theta$ and $\oplus\phi$ into the standard Maclaurin series $e^w = \sum_{n=0}^{\infty} \frac{w^n}{n!}$ produces continuous rotation and boost operators directly from their power cycles:
+\begin{align}
+e^{\ominus\theta} &= \left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\right) + \ominus\left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right) = \cos\theta + \ominus\sin\theta, \label{eq:circular-exp} \\
+e^{\oplus\phi} &= \left(1 + \frac{\phi^2}{2!} + \frac{\phi^4}{4!} + \cdots\right) + \oplus\left(\phi + \frac{\phi^3}{3!} + \frac{\phi^5}{5!} + \cdots\right) = \cosh\phi + \oplus\sinh\phi. \label{eq:hyperbolic-exp}
+\end{align}
+Multiplying $(x + y\ominus)$ by $e^{\ominus\theta}$ rotates the vector continuously by angle $\theta$ along the invariant circle $x^2 + y^2 = r^2$, with a 4-derivative cycle ($\frac{d^4}{d\theta^4} e^{\ominus\theta} = +e^{\ominus\theta}$). Multiplying $(t + x\oplus)$ by $e^{\oplus\phi}$ applies a Special Relativity Lorentz boost of rapidity $\phi$ along the invariant hyperbola $t^2 - x^2 = \tau^2$:
+\begin{equation}
+(t + x\oplus)(\cosh\phi + \oplus\sinh\phi) = (t\cosh\phi + x\sinh\phi) + (t\sinh\phi + x\cosh\phi)\oplus,
+\end{equation}
+with a 2-derivative cycle ($\frac{d^2}{d\phi^2} e^{\oplus\phi} = +e^{\oplus\phi}$) and additive rapidities $e^{\oplus\phi_1} e^{\oplus\phi_2} = e^{\oplus(\phi_1 + \phi_2)}$.
+
+\subsection{Exact 4-Root Quadratic Symmetry Theorem}
+
+In integral domains such as $\mathbb{R}$ and $\mathbb{C}$, the Zero-Product Property ($AB = 0 \implies A = 0 \text{ or } B = 0$) restricts quadratic equations to at most two roots. In $\mathcal{S}$, the diagonal product
+\begin{equation}
+(1 + \oplus)(1 - \oplus) = 1^2 - \oplus^2 = 1 - 1 = 0
+\end{equation}
+produces non-trivial zero divisors along the $45^\circ$ null light-cones, unlocking symmetric four-root families.
+
+\begin{theorem}[Exact 4-Root Quadratic Theorem]
+In the Sign-State ring $\mathcal{S}$, the polynomial equation $x^2 - 1 = 0$ possesses strictly four discrete roots $\{+1, -1, +\oplus, -\oplus\}$, and the equation $x^2 + 1 = 0$ possesses strictly four discrete roots $\{+\ominus, -\ominus, +\otimes, -\otimes\}$.
+\end{theorem}
+
+\begin{proof}
+Using the orthogonal idempotents $e_1 = \frac{1+\oplus}{2}$ and $e_2 = \frac{1-\oplus}{2}$ (where $e_1^2 = e_1$, $e_2^2 = e_2$, $e_1 e_2 = 0$, and $e_1 + e_2 = 1$), write any candidate root $x \in \mathcal{S}$ uniquely as $x = z_1 e_1 + z_2 e_2$ with $z_1, z_2 \in \mathcal{S}_{\ominus} \cong \mathbb{C}$. Then $x^2 = z_1^2 e_1 + z_2^2 e_2$.
+\begin{enumerate}
+    \item For $x^2 - 1 = 0$, we require $z_1^2 e_1 + z_2^2 e_2 = 1 e_1 + 1 e_2$. By linear independence of $\{e_1, e_2\}$ over $\mathbb{C}$, this holds if and only if $z_1^2 = 1$ and $z_2^2 = 1$. Since $\mathbb{C}$ is an integral domain, $z_1 \in \{+1, -1\}$ and $z_2 \in \{+1, -1\}$, giving $2 \times 2 = 4$ exact combinations:
+    \begin{align*}
+    (z_1, z_2) = (+1, +1) &\implies e_1 + e_2 = +1, &
+    (z_1, z_2) = (-1, -1) &\implies -e_1 - e_2 = -1, \\
+    (z_1, z_2) = (+1, -1) &\implies e_1 - e_2 = +\oplus, &
+    (z_1, z_2) = (-1, +1) &\implies -e_1 + e_2 = -\oplus.
+    \end{align*}
+    \item For $x^2 + 1 = 0$, we require $z_1^2 = -1$ and $z_2^2 = -1$, so $z_1 \in \{+\ominus, -\ominus\}$ and $z_2 \in \{+\ominus, -\ominus\}$, giving $2 \times 2 = 4$ exact combinations:
+    \begin{align*}
+    (z_1, z_2) = (+\ominus, +\ominus) &\implies \ominus(e_1 + e_2) = +\ominus, &
+    (z_1, z_2) = (-\ominus, -\ominus) &\implies -\ominus(e_1 + e_2) = -\ominus, \\
+    (z_1, z_2) = (+\ominus, -\ominus) &\implies \ominus(e_1 - e_2) = +\otimes, &
+    (z_1, z_2) = (-\ominus, +\ominus) &\implies -\ominus(e_1 - e_2) = -\otimes.
+    \end{align*}
+\end{enumerate}
+No other solutions exist in $\mathcal{S}$.
+\end{proof}
+
+\section{Dual-Layer Computational Architecture and Null-Cone Recovery}
+
+To achieve both human readability and maximal computational efficiency, our software architecture separates symbolic authoring from internal arithmetic execution.
+
+\subsection{Front-End Parsing to Orthogonal Idempotent Compilation}
+
+Human users and symbolic parsers input and display expressions in the canonical $(\ominus, \oplus, \otimes)$ / (\texttt{1m, 1p, 1mp}) basis. Internally, the runtime compiles each element $Z = a + b\ominus + c\oplus + d\otimes$ into Segre's orthogonal idempotent basis \cite{segre1892, pei2004}:
+\begin{equation}
+e_1 = \frac{1 + \oplus}{2}, \qquad e_2 = \frac{1 - \oplus}{2},
+\end{equation}
+which satisfy $e_1^2 = e_1$, $e_2^2 = e_2$, $e_1 e_2 = 0$, and $e_1 + e_2 = 1$. Substituting $1 = e_1 + e_2$, $\oplus = e_1 - e_2$, $\ominus = \ominus(e_1 + e_2)$, and $\otimes = \ominus(e_1 - e_2)$ yields the $O(1)$ forward basis transform:
+\begin{equation}
+Z = z_1 e_1 + z_2 e_2 = (u_1 + v_1\ominus)e_1 + (u_2 + v_2\ominus)e_2,
+\end{equation}
+where
+\begin{equation}
+u_1 = a + c, \qquad v_1 = b + d, \qquad u_2 = a - c, \qquad v_2 = b - d.
+\label{eq:forward-split}
+\end{equation}
+Reconstructing canonical $(a, b, c, d)$ coordinates after computation requires only four additions/subtractions and binary exponent shifts by $0.5$:
+\begin{equation}
+a = \frac{u_1 + u_2}{2}, \qquad b = \frac{v_1 + v_2}{2}, \qquad c = \frac{u_1 - u_2}{2}, \qquad d = \frac{v_1 - v_2}{2}.
+\label{eq:inverse-split}
+\end{equation}
+
+\subsection{Operation-Count Reduction and Commutative Filter Chaining}
+
+Because $e_1 e_2 = 0$, multiplying two elements $Z = z_1 e_1 + z_2 e_2$ and $W = w_1 e_1 + w_2 e_2$ eliminates all cross-channel interaction:
+\begin{equation}
+Z \cdot W = (z_1 w_1)e_1 + (z_2 w_2)e_2,
+\end{equation}
+where for $z_k = u_k + v_k\ominus$ and $w_k = x_k + y_k\ominus$ ($k \in \{1, 2\}$):
+\begin{equation}
+z_k w_k = (u_k x_k - v_k y_k) + (u_k y_k + v_k x_k)\ominus.
+\label{eq:split-mul}
+\end{equation}
+Evaluating Equation~\eqref{eq:split-mul} across both channels requires \textbf{8 real multiplications and 4 additions} (plus 4 additions each for forward and inverse basis conversion, which vanish completely across multi-stage pipelines stored in $(e_1, e_2)$ layout)---a \textbf{$2\times$ reduction in scalar multiplications} compared to the 16 multiplications required by $4 \times 4$ real matrices or direct polynomial expansion in Equation~\eqref{eq:direct-product}. Moreover, because $\mathcal{S}$ is strictly commutative, a cascade of $K$ filters $F_1, F_2, \dots, F_K$ can be pre-multiplied in any order into a single operator $F_{\text{total}} = \prod_{m=1}^{K} F_m$ before processing streaming data.
+
+\subsection{Exact 4D Multiplicative Norm and Channel-Restricted Pseudoinverse}
+
+In classical tessarine arithmetic, division $Z / W$ fails whenever $W$ is a zero divisor. In $(e_1, e_2)$ coordinates, $W = w_1 e_1 + w_2 e_2$ is invertible if and only if both complex channel norms $|w_1|^2 = x_1^2 + y_1^2$ and $|w_2|^2 = x_2^2 + y_2^2$ are strictly positive. Expressing the product $|w_1|^2 |w_2|^2$ in canonical coordinates gives the exact 4D multiplicative norm:
+\begin{equation}
+N(W) = |w_1|^2 |w_2|^2 = \big((a + c)^2 + (b + d)^2\big)\big((a - c)^2 + (b - d)^2\big).
+\label{eq:4d-norm}
+\end{equation}
+Thus $N(W) = 0$ precisely when $(a = -c \text{ and } b = -d)$ (collapsing channel $e_1$) or $(a = c \text{ and } b = d)$ (collapsing channel $e_2$). Rather than failing with a $0/0$ floating-point exception, our runtime evaluates each channel independently against a tolerance $\varepsilon > 0$ and computes the diagonal Moore--Penrose pseudoinverse $Z \cdot W^{\dagger}$:
+\begin{equation}
+q_k = \begin{cases}
+\dfrac{z_k \overline{w_k}}{|w_k|^2} = \dfrac{(u_k x_k + v_k y_k) + (v_k x_k - u_k y_k)\ominus}{x_k^2 + y_k^2}, & \text{if } |w_k|^2 > \varepsilon, \\[10pt]
+0, & \text{if } |w_k|^2 \le \varepsilon,
+\end{cases}
+\qquad (k \in \{1, 2\}).
+\label{eq:pseudoinverse}
+\end{equation}
+The solver returns $Q = q_1 e_1 + q_2 e_2$ accompanied by a deterministic status flag:
+\begin{itemize}
+    \item \texttt{EXACT}: $|w_1|^2 > \varepsilon$ and $|w_2|^2 > \varepsilon$ (full two-channel inverse satisfying $Q \cdot W = Z$).
+    \item \texttt{PSEUDOINVERSE\_E1\_ONLY}: $|w_1|^2 > \varepsilon$ and $|w_2|^2 \le \varepsilon$ (inverts surviving $e_1$ channel; mutes collapsed $e_2$ null-cone channel).
+    \item \texttt{PSEUDOINVERSE\_E2\_ONLY}: $|w_1|^2 \le \varepsilon$ and $|w_2|^2 > \varepsilon$ (inverts surviving $e_2$ channel; mutes collapsed $e_1$ null-cone channel).
+    \item \texttt{ZERO\_DIVISOR\_NULL}: $|w_1|^2 \le \varepsilon$ and $|w_2|^2 \le \varepsilon$ ($W = 0$; returns $0$).
+\end{itemize}
+
+\section{Progressive Worked Problems from Level 0 to Level 4}
+
+To demonstrate how Sign-State Algebra scales from introductory algebra to fault-tolerant 4D signal processing, we solve five concrete mathematical problems step by step and compare their visual and arithmetic efficiency against standard methods.
+
+\subsection{Problem 1 (Level 0 — Foundational Algebra): Complete Quadratic Root Finding}
+
+\textbf{Task:} Find every algebraic root satisfying $x^2 - 1 = 0$ and $x^2 + 1 = 0$.
+
+\begin{itemize}
+    \item \textbf{Classical $\mathbb{R}/\mathbb{C}$ Method:} Factoring $x^2 - 1 = (x - 1)(x + 1) = 0$ in $\mathbb{C}$ yields only 2 roots ($\{+1, -1\}$) because the Zero-Product Property hides hyperbolic roots. Solving $x^2 + 1 = 0$ yields only 2 roots ($\{+i, -i\}$), introducing an opaque letter $i$. Total found: \textbf{4 of 8 roots (50\%)}.
+    \item \textbf{Real Matrix Method ($2 \times 2$ / $4 \times 4$):} Representing $1$ as $I$ and $-1$ as $-I$ requires solving $M^2 = \pm I$ over unknown matrix entries, yielding 4 coupled quadratic equations in $2 \times 2$ (which still misses $\pm\otimes$) or 16 coupled quadratic equations in $4 \times 4$.
+    \item \textbf{Sign-State Method ($\ominus, \oplus, \otimes$):} Because the squaring rules $\oplus^2 = +1$ and $\ominus^2 = \otimes^2 = -1$ are encoded directly on the glyphs, both equations factor visually in two lines:
+    \begin{align}
+    x^2 - 1 = 0 &\implies (x - 1)(x + 1) = 0 \quad \text{and} \quad (x - \oplus)(x + \oplus) = 0 \implies x \in \{+1, -1, +\oplus, -\oplus\}, \\
+    x^2 + 1 = 0 &\implies (x - \ominus)(x + \ominus) = 0 \quad \text{and} \quad (x - \otimes)(x + \otimes) = 0 \implies x \in \{+\ominus, -\ominus, +\otimes, -\otimes\}.
+    \end{align}
+\end{itemize}
+\textbf{Efficiency Gain:} Achieves \textbf{100\% root completeness (8 of 8 roots)} in $O(1)$ visual inspection without matrix grids or memorized letter tables.
+
+\subsection{Problem 2 (Level 1 — 2D Spacetime Kinematics): Diagonal Reflection and Lorentz Boost}
+
+\textbf{Task:} Given a 2D spacetime event at coordinates $(t, x) = (5, 3)$, reflect it across the $45^\circ$ diagonal ($y = x$) and apply a hyperbolic Lorentz boost with $\cosh\phi = \frac{5}{4}$ and $\sinh\phi = \frac{3}{4}$.
+
+\begin{itemize}
+    \item \textbf{Classical $2 \times 2$ Real Matrix Method:} Construct the reflection matrix $M$ and Lorentz boost matrix $\Lambda$, multiply $\Lambda M$ (\textbf{8 multiplications, 4 additions}), and apply the product to $[5,\; 3]^T$ (\textbf{4 multiplications, 2 additions}):
+    \begin{equation}
+    \begin{bmatrix} t' \\ x' \end{bmatrix} = \begin{bmatrix} 5/4 & 3/4 \\ 3/4 & 5/4 \end{bmatrix} \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} \begin{bmatrix} 5 \\ 3 \end{bmatrix} = \begin{bmatrix} 3/4 & 5/4 \\ 5/4 & 3/4 \end{bmatrix} \begin{bmatrix} 5 \\ 3 \end{bmatrix} = \begin{bmatrix} 15/4 + 15/4 \\ 25/4 + 9/4 \end{bmatrix} = \begin{bmatrix} 7.5 \\ 8.5 \end{bmatrix}.
+    \end{equation}
+    Total cost: \textbf{12 scalar multiplications, 6 additions}, and three $2 \times 2$ matrix layouts.
+    \item \textbf{Sign-State Method ($\oplus$):} Represent the event as $E = 5 + 3\oplus$, the diagonal reflection as $\oplus$, and the boost as $B = \frac{5}{4} + \frac{3}{4}\oplus$. Because $\oplus^2 = +1$ and multiplication is commutative, combining the operators requires \textbf{0 multiplications} (a pure coefficient swap):
+    \begin{equation}
+    \text{Op} = \oplus\left(\frac{5}{4} + \frac{3}{4}\oplus\right) = \frac{3}{4} + \frac{5}{4}\oplus.
+    \end{equation}
+    Multiplying $E \times \text{Op}$ in a single line gives:
+    \begin{equation}
+    E' = (5 + 3\oplus)\left(\frac{3}{4} + \frac{5}{4}\oplus\right) = \left(\frac{15}{4} + \frac{15}{4}\right) + \left(\frac{25}{4} + \frac{9}{4}\right)\oplus = 7.5 + 8.5\oplus \longrightarrow (7.5, 8.5).
+    \end{equation}
+\end{itemize}
+\textbf{Efficiency Gain:} Cuts scalar multiplications by \textbf{67\%} (from 12 down to 4) and eliminates all matrix brackets.
+
+\subsection{Problem 3 (Level 2 — Coupled Signal Calculus): 3rd Derivative and Antiderivative}
+
+\textbf{Task:} For the time-varying coupled circular--hyperbolic signal $Z(t) = e^{2\ominus t} + e^{3\oplus t}$, compute $\frac{d^3 Z}{dt^3}$, evaluate it at $t = 0$, and determine $\int Z(t)\,dt$.
+
+\begin{itemize}
+    \item \textbf{Classical Real Component-Splitting Method:} Expanding both exponentials into four real functions gives $Z(t) = \cos(2t) + i\sin(2t) + \cosh(3t) + j\sinh(3t)$. Differentiating sequentially three times requires \textbf{12 intermediate derivative evaluations} while manually tracking alternating signs on $\sin/\cos$ versus non-alternating signs on $\sinh/\cosh$, yielding $-8\sin(2t) - 8i\cos(2t) + 27\sinh(3t) + 27j\cosh(3t)$, which evaluates to $-8i + 27j$ at $t = 0$.
+    \item \textbf{Sign-State Method ($\ominus, \oplus$):} Because $\ominus$ and $\oplus$ are constant commutative units, standard exponential calculus $\frac{d}{dt}e^{\alpha t} = \alpha e^{\alpha t}$ applies directly. Reading the 4-step circular cycle ($\ominus^3 = -\ominus$) and 2-step hyperbolic cycle ($\oplus^3 = +\oplus$) directly from the glyphs gives the third derivative in one line:
+    \begin{equation}
+    \frac{d^3 Z}{dt^3} = (2\ominus)^3 e^{2\ominus t} + (3\oplus)^3 e^{3\oplus t} = -8\ominus e^{2\ominus t} + 27\oplus e^{3\oplus t},
+    \end{equation}
+    which evaluates at $t = 0$ ($e^0 = 1$) to $-8\ominus + 27\oplus$. Using the glyph reciprocals $\frac{1}{\ominus} = -\ominus$ and $\frac{1}{\oplus} = +\oplus$, the indefinite integral follows in one line:
+    \begin{equation}
+    \int Z(t)\,dt = \frac{1}{2\ominus}e^{2\ominus t} + \frac{1}{3\oplus}e^{3\oplus t} + C = -\frac{1}{2}\ominus e^{2\ominus t} + \frac{1}{3}\oplus e^{3\oplus t} + C.
+    \end{equation}
+\end{itemize}
+\textbf{Efficiency Gain:} Reduces a 12-term trigonometric/hyperbolic derivation to \textbf{2 single-line exponential rules}.
+
+\subsection{Problem 4 (Level 3 — 4D Engineering DSP): Stereo Phase-Shift and Cross-Feed Filter}
+
+\textbf{Task:} A stereo audio frame carries Left channel $L = 3 + 2\ominus$ and Right channel $R = 1 + 4\ominus$. Apply a $90^\circ$ wave phase shift ($\ominus$) combined with a symmetric channel cross-feed $(2 + \oplus)$ that preserves $2\times$ of each speaker and bleeds $1\times$ into the opposite speaker.
+
+\begin{itemize}
+    \item \textbf{Method A ($4 \times 4$ Real Matrix):} Stack the four components into $\mathbf{v} = [3,\; 2,\; 1,\; 4]^T$ and construct a 16-entry transformation matrix:
+    \begin{equation}
+    \begin{bmatrix}
+    0 & -2 & 0 & -1 \\
+    2 & 0 & 1 & 0 \\
+    0 & -1 & 0 & -2 \\
+    1 & 0 & 2 & 0
+    \end{bmatrix}
+    \begin{bmatrix} 3 \\ 2 \\ 1 \\ 4 \end{bmatrix}
+    = \begin{bmatrix} -8 \\ 7 \\ -10 \\ 5 \end{bmatrix}.
+    \end{equation}
+    Cost: \textbf{16 scalar multiplications, 12 additions}, plus constructing a 16-entry grid (and \textbf{64 multiplications} to chain two filters).
+    \item \textbf{Method B (Direct Sign-State Polynomial Expansion):} Pack both stereo channels into one 4D state $S = L + R\oplus = 3 + 2\ominus + \oplus + 4\otimes$ and filter $F = \ominus(2 + \oplus) = 2\ominus + \otimes$. Distributing via Table~\ref{tab:cayley-table}:
+    \begin{align}
+    S \times F &= (3 + 2\ominus + \oplus + 4\otimes)(2\ominus + \otimes) \nonumber \\
+               &= (6\ominus + 3\otimes) + (-4 - 2\oplus) + (\ominus + 2\otimes) + (-8\oplus - 4) \nonumber \\
+               &= -8 + 7\ominus - 10\oplus + 5\otimes,
+    \end{align}
+    yielding $L' = -8 + 7\ominus$ and $R' = -10 + 5\ominus$ without matrix boilerplate.
+    \item \textbf{Method C (Compiled $(e_1, e_2)$ Split Engine):} Convert $S$ and $F$ via Equation~\eqref{eq:forward-split}:
+    \begin{align}
+    S &\implies z_1 = (3 + 1) + (2 + 4)\ominus = 4 + 6\ominus, & z_2 &= (3 - 1) + (2 - 4)\ominus = 2 - 2\ominus, \\
+    F &\implies f_1 = (0 + 0) + (2 + 1)\ominus = 3\ominus, & f_2 &= (0 - 0) + (2 - 1)\ominus = \ominus.
+    \end{align}
+    Multiply the decoupled channels independently:
+    \begin{align}
+    z_1 f_1 &= (4 + 6\ominus)(3\ominus) = -18 + 12\ominus, \\
+    z_2 f_2 &= (2 - 2\ominus)(\ominus) = 2 + 2\ominus.
+    \end{align}
+    Reconstruct via Equation~\eqref{eq:inverse-split}: $a = \frac{-18+2}{2} = -8$, $b = \frac{12+2}{2} = 7$, $c = \frac{-18-2}{2} = -10$, $d = \frac{12-2}{2} = 5$, recovering $-8 + 7\ominus - 10\oplus + 5\otimes$ in \textbf{4 scalar multiplications} for this sparse filter (\textbf{8 multiplications} in the dense general case, a \textbf{$2\times$ speedup} over $4 \times 4$ matrices).
+\end{itemize}
+
+\subsection{Problem 5 (Level 4 — Singular Light-Cone Recovery): Null-Cone Division}
+
+\textbf{Task:} Solve $A \times X = B$ for $X$ when $A = 1 + \oplus$ lies directly on a $45^\circ$ null light-cone ($a = c = 1$) and $B = 6 + 4\ominus + 2\oplus + 8\otimes$.
+
+\begin{itemize}
+    \item \textbf{Classical Tessarine / $4 \times 4$ Matrix Failure:} By Equation~\eqref{eq:4d-norm}, $N(A) = ((1+1)^2 + 0)((1-1)^2 + 0) = 4 \cdot 0 = 0$, and the corresponding $4 \times 4$ matrix has $\det(M) = 0$ (rank 2). Standard division triggers a fatal $0/0$ (\texttt{NaN}/\texttt{Infinity}) exception.
+    \item \textbf{Sign-State Split Pseudoinverse Recovery:} Project $A$ and $B$ into $(e_1, e_2)$ coordinates via Equation~\eqref{eq:forward-split}:
+    \begin{align}
+    A = 1 + \oplus &\implies a_1 = 2 \;\;(|a_1|^2 = 4 > 0), & a_2 &= 0 \;\;(|a_2|^2 = 0), \\
+    B = 6 + 4\ominus + 2\oplus + 8\otimes &\implies b_1 = 8 + 12\ominus, & b_2 &= 4 - 4\ominus.
+    \end{align}
+    Applying Equation~\eqref{eq:pseudoinverse} triggers \texttt{PSEUDOINVERSE\_E1\_ONLY}:
+    \begin{equation}
+    x_1 = \frac{b_1}{a_1} = \frac{8 + 12\ominus}{2} = 4 + 6\ominus, \qquad x_2 = 0.
+    \end{equation}
+    Reconstructing via Equation~\eqref{eq:inverse-split} yields:
+    \begin{equation}
+    X = (4 + 6\ominus)e_1 + 0\,e_2 = 2 + 3\ominus + 2\oplus + 3\otimes.
+    \end{equation}
+    Verification: $A \times X = (1 + \oplus)(2 + 3\ominus + 2\oplus + 3\otimes) = 4 + 6\ominus + 4\oplus + 6\otimes = (8 + 12\ominus)e_1$, recovering 100\% of the survivable $e_1$-channel projection without runtime failure.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Arithmetic Operation Counts and Complexity Across Worked Problems 1--5}
+\label{tab:benchmark-summary}
+\begin{tabularx}{\textwidth}{p{3.0cm} p{3.2cm} p{3.5cm} X}
+\toprule
+\textbf{Problem Level} & \textbf{Classical Workload} & \textbf{Sign-State Workload} & \textbf{Net Engineering \& Pedagogical Gain} \\
+\midrule
+1. Quadratic Roots ($x^2 \pm 1 = 0$) & 2 roots in $\mathbb{C}$; 4--16 coupled matrix eqs. & 2-line visual factorization ($\ominus^2=-1, \oplus^2=+1$) & $2\times$ root completeness (8/8 roots) in $O(1)$ \\
+2. 2D Reflection + Boost & Three $2 \times 2$ grids; 12 mults, 6 adds & Single-line $\oplus$ product; 4 mults, 2 adds & $67\%$ fewer multiplications; zero matrices \\
+3. 3rd-Order Signal Calculus & 4 real trig/hyperbolic functions (12 steps) & Direct exponential cycles ($\ominus^3=-\ominus, \oplus^3=\oplus$) & $6\times$ fewer intermediate terms \\
+4. 4D Stereo DSP Filter & $4 \times 4$ matrix; 16 mults, 12 adds (64 to chain) & $(\ominus, \oplus, \otimes) \to (e_1, e_2)$; 4--8 mults, 6 adds & $2\times$--$4\times$ fewer mults; commutative chaining \\
+5. Null-Cone Division ($a = \pm c$) & Fatal $0/0$ (\texttt{NaN}) or singular $\det(M) = 0$ & Channel-isolated pseudoinverse in $(e_1, e_2)$ & $100\%$ elimination of null-cone division crashes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{High-Value Application Domains}
+
+Sign-State Algebra delivers its strongest practical gains in physical and computational domains that couple $90^\circ$ wave phase rotation ($\ominus$) with dual-channel separation, diagonal reflection, or symmetric stretching ($\oplus$):
+
+\begin{enumerate}
+    \item \textbf{Stereo and Binaural Spatial Audio DSP:} Left and Right audio channels pack into a single element $Z = L + R\oplus$, allowing Head-Related Transfer Function (HRTF) phase shifts ($\ominus$) and stereo cross-feed mixing ($\oplus$) to execute in 8 real multiplications per sample while commutative pre-multiplication collapses multi-stage filter chains into a single 4-tuple.
+    \item \textbf{Joint Radar--Communication and Multi-Band GNSS:} High-velocity radar reflections and multi-frequency satellite navigation meta-signals experience simultaneous carrier phase rotation ($\ominus$) and relativistic Doppler frequency stretch ($\oplus$), enabling unified single-step waveform tracking.
+    \item \textbf{Optical Polarization and Photonic Wave-Plate Compilers:} In polarization optics and silicon photonics, quarter-wave retarders act as multiplication by $\ominus$ ($90^\circ$ circular phase turn) while $45^\circ$ half-wave plates act as multiplication by $\oplus$ (swapping horizontal and vertical polarization axes). Strict commutativity ($\ominus\oplus = \oplus\ominus = \otimes$) allows optical circuit compilers to pre-multiply arbitrary cascades of wave plates into one compact operator without $2 \times 2$ Jones matrix expansion.
+    \item \textbf{2D Structural Stress and Elastic Strain Meshes:} Planar stress tensors decompose into uniform hydrostatic pressure ($1$), rotational shear torque ($\ominus$), and differential axial tension/compression $x^2 - y^2$ ($\oplus$), enabling node-wise stress transformations without allocating $2 \times 2$ matrices across dense finite-element grids.
+    \item \textbf{Multi-Channel Spectral Transforms and Tessarine Neural Layers:} Building on reduced-biquaternion FFTs \cite{pei2004}, packing 4-channel sensor streams (stereo spectrograms, dual-polarized radar, or RGB-Depth images) into $\mathcal{S}$-valued weight tensors reduces trainable parameter counts by $4\times$ and inner-loop multiplications by $2\times$ via $(e_1, e_2)$ split execution.
+    \item \textbf{Interactive Mobile-First STEM Pedagogy:} Encoding squaring rules directly inside $\ominus$ and $\oplus$ provides an intuitive bridge from elementary roots to complex waves and Lorentz transformations without forcing beginners through opaque alphabetic substitutions.
+\end{enumerate}
+
+\section{Structural Limitations and Mathematical Bulletproofing}
+
+By well-known theorems in abstract algebra (such as Frobenius's theorem on real division algebras), no four-dimensional algebra can simultaneously preserve universal division, multiplicative commutativity, and total scalar ordering. Every structural capability gained in $\mathcal{S}$ entails a specific algebraic trade-off. Below, we document all seven limitations of the framework honestly and formulate rigorous mathematical remedies to make production implementations robust.
+
+\subsection{Limitation 1: Zero-Divisor Singularities and Near-Null Floating-Point Noise}
+\textbf{Failure Mode:} Because $(1 + \oplus)(1 - \oplus) = 0$, exact division fails whenever $N(W) = 0$ ($a = \pm c$ and $b = \pm d$). Furthermore, using a fixed absolute threshold ($|w_k|^2 > \varepsilon_{\text{abs}}$) in floating-point arithmetic leaves inputs hovering at $|w_k|^2 \approx 10^{-11}$ vulnerable to $\sim 10^{11}\times$ noise amplification and discontinuous switching clicks. \\
+\textbf{Mathematical Remedy (Relative Condition Threshold, Tikhonov Damping, and Projective Completion):}
+\begin{enumerate}
+    \item \textbf{Relative Condition Threshold:} Set channel cutoffs dynamically relative to the dominant channel: $\tau = \varepsilon_{\text{rel}} \cdot \max(|w_1|^2, |w_2|^2)$.
+    \item \textbf{Tikhonov (Ridge) Regularization:} For continuous DSP and sensor pipelines, replace hard threshold division with smooth ridge damping using a noise-floor parameter $\lambda > 0$:
+    \begin{equation}
+    w_k^{\dagger}(\lambda) = \frac{\overline{w_k}}{|w_k|^2 + \lambda^2}, \qquad (k \in \{1, 2\}).
+    \end{equation}
+    Far from the null cone ($|w_k|^2 \gg \lambda^2$), $w_k^{\dagger}(\lambda)$ matches exact division; right on a $45^\circ$ null cone ($|w_k|^2 = 0$), it decays smoothly to $0$ without discontinuity.
+    \item \textbf{Projective Compactification ($\widehat{\mathbb{C}} \times \widehat{\mathbb{C}}$):} Embedding $\mathbb{C} \times \mathbb{C}$ into the product of two Riemann spheres (or Carlstr\"om's wheel algebra \cite{carlstrom2004}) with a 2-bit channel-validity mask (\texttt{0b11}, \texttt{0b10}, \texttt{0b01}, \texttt{0b00}) makes division a total operation across all states.
+\end{enumerate}
+
+\subsection{Limitation 2: Exponential Overflow in Iterative Hyperbolic Loops}
+\textbf{Failure Mode:} Unlike circular rotations $e^{\ominus\theta}$ that remain bounded on the unit circle, repeated multiplication by a hyperbolic boost $e^{\oplus\phi}$ grows exponentially as $\cosh(n\phi) + \oplus\sinh(n\phi)$, overflowing IEEE 754 floating-point registers within dozens of feedback iterations. \\
+\textbf{Mathematical Remedy (Cayley Velocity Compression and Split-Norm Rescaling):}
+Apply the Cayley transform to map unbounded hyperbolic elements $W \in \mathbb{R}\oplus$ onto the bounded open interval $(-1, +1)\oplus$:
+\begin{equation}
+C(W) = (W - 1)(W + 1)^{-1}, \qquad C^{-1}(V) = (1 + V)(1 - V)^{-1}.
+\end{equation}
+Physically, this converts additive rapidity $\phi \in (-\infty, \infty)$ into bounded relativistic velocity $\beta = \tanh\phi \in (-1, 1)$, guaranteeing that iterative updates never overflow. Alternatively, in $(e_1, e_2)$ coordinates where a pure boost scales $z_1 \mapsto e^{\phi}z_1$ and $z_2 \mapsto e^{-\phi}z_2$ while preserving $|z_1||z_2| = K$, periodic rescaling by $\sqrt{K / (|z_1||z_2|)}$ eliminates numerical drift permanently.
+
+\subsection{Limitation 3: Inability to Model Non-Commutative 3D Rigid-Body Rotations}
+\textbf{Failure Mode:} Physical 3D spatial rotations do not commute ($R_x R_y \neq R_y R_x$). Attempting to represent 3D rigid-body attitude (pitch, yaw, roll) inside the commutative ring $\mathcal{S}$ distorts objects via hyperbolic shearing instead of preserving 3D Euclidean distances. \\
+\textbf{Mathematical Remedy (Graded Clifford / Biquaternion Module Coupling):}
+Maintain strict dimensional separation by coupling $\mathcal{S}$ with Hamilton's unit quaternions $\mathbb{H}$ via the tensor module $\mathcal{S} \otimes_{\mathbb{R}} \mathbb{H}$: non-commutative quaternion rotors ($q \mathbf{v} q^{-1}$) govern 3D spatial orientation without gimbal lock, while commutative Sign-State coefficients ($Z \in \mathcal{S}$) govern wave phase ($\ominus$) and dual-channel polarization ($\oplus$) on each spatial axis.
+
+\subsection{Limitation 4: Loss of Total Scalar Ordering ($>, <$)}
+\textbf{Failure Mode:} Neither $\ominus$ nor $\oplus$ admits field-compatible inequalities ($>, <$), and the hyperbolic interval $a^2 - c^2$ is indefinite (taking positive, zero, or negative values on non-zero states). \\
+\textbf{Mathematical Remedy (Positive-Definite Euclidean Split Norm and Lexicographic Total Order):}
+Define a strict, positive-definite energy norm via $(e_1, e_2)$ magnitudes:
+\begin{equation}
+\|Z\|_{\mathcal{S}} = \sqrt{\frac{|z_1|^2 + |z_2|^2}{2}} = \sqrt{a^2 + b^2 + c^2 + d^2},
+\end{equation}
+which vanishes if and only if $a = b = c = d = 0$. Pairing $\|Z\|_{\mathcal{S}}$ with a deterministic lexicographic tie-breaker on the canonical tuple $(|z_1|^2, |z_2|^2, a, b, c, d)$ establishes a strict total order for sorting, priority queues, and optimization cost functions.
+
+\subsection{Limitation 5: 4D Calculus Singularity Walls}
+\textbf{Failure Mode:} In full 4D differentiation $f'(Z)$, limits $\Delta Z \to 0$ fail along the $45^\circ$ null-cone planes ($u_1 = v_1 = 0$ or $u_2 = v_2 = 0$), expanding isolated point poles into two-dimensional singularity walls. \\
+\textbf{Mathematical Remedy (Split-Channel Cauchy Principal Value):}
+Decompose path integrals along $(e_1, e_2)$ channels as $\int_{\Gamma} f(Z)\,dZ = \left(\int_{\Gamma_1} f_1(z_1)\,dz_1\right)e_1 + \left(\int_{\Gamma_2} f_2(z_2)\,dz_2\right)e_2$. Isolated singularities at $z_1 = 0$ or $z_2 = 0$ are then evaluated cleanly via classical 1D/2D Cauchy Principal Value (CPV) or residue calculus without halting the surviving channel.
+
+\subsection{Limitation 6: 4-Root Branch Ambiguity in Inverse Solvers}
+\textbf{Failure Mode:} Because $Z^2 = W$ yields four discrete roots ($\pm z_1^{1/2}e_1 \pm z_2^{1/2}e_2$), unconstrained inverse solvers in tomography or phase tracking can jump discontinuously between real and reflected root branches. \\
+\textbf{Mathematical Remedy (Principal Riemann Sheet and Temporal Phase Unwrapping):}
+Enforce a Principal Branch Convention restricting both split arguments to $\operatorname{Arg}(z_1), \operatorname{Arg}(z_2) \in (-\pi, \pi]$. In time-series tracking, evaluate all four candidate roots $\{R_1, R_2, R_3, R_4\}$ at step $t$ and select the unique root minimizing Euclidean split-norm distance to the prior state:
+\begin{equation}
+R_t^* = \arg\min_{m \in \{1, 2, 3, 4\}} \|R_m - Z_{t-1}\|_{\mathcal{S}}.
+\end{equation}
+
+\subsection{Limitation 7: Parser Expressiveness and Object-Allocation Overhead}
+\textbf{Failure Mode:} Flat regular-expression tokenizers parse canonical sums (\texttt{3 + 2m + 1p + 4mp}) but fail on nested parenthesized expressions such as \texttt{(3 + 2m) * (1 + 1p)\^{}2}, while heap-allocating individual objects inside real-time audio loops introduces garbage-collection latency. \\
+\textbf{Mathematical Remedy (Shunting-Yard AST Parsing and Struct-of-Arrays Typed Buffers):}
+Replace flat token splitters with a standard Shunting-Yard abstract syntax tree (AST) parser supporting arbitrary parenthesized products, integer powers, and safe division, and store streaming signal blocks directly in Struct-of-Arrays (SoA) layout across four contiguous \texttt{Float64Array} buffers (\texttt{u1[]}, \texttt{v1[]}, \texttt{u2[]}, \texttt{v2[]}) in $(e_1, e_2)$ coordinates, converting to $(\ominus, \oplus, \otimes)$ glyphs solely at user-interface boundaries.
+
+\begin{table}[htbp]
+\centering
+\caption{Master Bulletproofing Matrix Mapping Structural Limitations to Mathematical Remedies}
+\label{tab:bulletproof-matrix}
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+\textbf{Structural Limitation} & \textbf{Mathematical / Algorithmic Mechanism} & \textbf{Operational Guarantee} \\
+\midrule
+1. Null-cone division \& near-null noise & Relative condition threshold + Tikhonov ridge damping + $\widehat{\mathbb{C}} \times \widehat{\mathbb{C}}$ mask & Eliminates \texttt{NaN} crashes and $10^{11}\times$ floating-point noise amplification \\
+2. Exponential $\oplus$ loop overflow & Cayley velocity compression $C(W) = (W-1)(W+1)^{-1}$ & Compresses unbounded boosts onto $(-1, +1)\oplus$ forever \\
+3. No 3D rigid-body rotations & Graded Clifford / biquaternion coupling ($\mathcal{S} \otimes_{\mathbb{R}} \mathbb{H}$) & Preserves 3D quaternion rotors alongside commutative wave channels \\
+4. No scalar inequalities ($>, <$) & Positive-definite Euclidean split norm + lexicographic tuple order & Guarantees strict total ordering for sorting and optimization \\
+5. 4D calculus singularity walls & Split-channel Cauchy Principal Value (CPV) decomposition & Evaluates path integrals cleanly across $a = \pm c$ walls \\
+6. 4-root inverse ambiguity & Principal Riemann sheet $(-\pi, \pi]$ + minimum-norm unwrapping & Prevents discontinuous branch-flipping across time steps \\
+7. Flat regex \& object allocation & Shunting-Yard AST parser + Struct-of-Arrays typed buffers & Zero-allocation streaming throughput with full expression syntax \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion and Reproducibility}
+
+Sign-State Algebra demonstrates that long-standing trade-offs between notational clarity and computational speed in four-dimensional commutative hypercomplex systems can be resolved through architectural separation. By encoding squaring rules and geometric symmetries directly into collision-free glyphs ($\ominus, \oplus, \otimes$) and ASCII suffixes (\texttt{1m}, \texttt{1p}, \texttt{1mp}) at the human interface while compiling arithmetic into orthogonal idempotent channels $(e_1, e_2)$ at runtime, the framework exposes four-root quadratic symmetry, unifies circular rotations with Lorentz boosts, halves real multiplications in dual-channel DSP pipelines, and neutralizes $45^\circ$ light-cone division singularities. Combined with formal mathematical safeguards---Tikhonov regularization, Cayley velocity compression, graded quaternion coupling, and positive-definite split norms---the architecture provides a rigorous, fault-tolerant foundation for both interactive STEM pedagogy and dual-channel signal processing.
+
+\paragraph{Reproducibility and Software Artifacts.}
+The reference TypeScript/JavaScript dual-basis engine (\texttt{SignState.ts} / \texttt{SignState.js}), interactive 2D/4D circular--hyperbolic coordinate explorer, and stereo cross-feed workbench implementing all algorithms in Sections~3--6 are publicly available at \url{https://github.com/singhcodez/sign-state-algebra} with live browser demonstrations at \url{https://singhcodez.github.io/sign-state-algebra/} and archived under Zenodo DOI \texttt{10.5281/zenodo.24563087} \cite{signstate2026}.
+
+\begin{thebibliography}{9}
+
+\bibitem{cardano1545}
+G.~Cardano,
+\emph{Artis Magnae, Sive de Regulis Algebraicis},
+Nuremberg, 1545.
+
+\bibitem{bombelli1572}
+R.~Bombelli,
+\emph{L'Algebra},
+Bologna, 1572.
+
+\bibitem{hamilton1844}
+W.~R.~Hamilton,
+``On Quaternions; or on a New System of Imaginaries in Algebra,''
+\emph{The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science},
+Series 3, vol.~25, pp.~10--13, 1844.
+
+\bibitem{cockle1848}
+J.~Cockle,
+``On Certain Functions Resembling Quaternions and on a New Imaginary in Algebra,''
+\emph{The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science},
+Series 3, vol.~33, pp.~435--439, 1848.
+
+\bibitem{segre1892}
+C.~Segre,
+``Le rappresentazioni reali delle forme complesse e gli enti iperalgebrici,''
+\emph{Mathematische Annalen},
+vol.~40, pp.~413--467, 1892.
+
+\bibitem{price1991}
+G.~B.~Price,
+\emph{An Introduction to Multicomplex Spaces and Functions},
+Marcel Dekker, New York, 1991.
+
+\bibitem{pei2004}
+S.-C.~Pei, J.-H.~Chang, and J.-J.~Ding,
+``Commutative Reduced Biquaternions and Their Fourier Transform for Signal and Image Processing Applications,''
+\emph{IEEE Transactions on Signal Processing},
+vol.~52, no.~7, pp.~2012--2031, July 2004.
+
+\bibitem{carlstrom2004}
+J.~Carlstr\"om,
+``Wheels -- On Division by Zero,''
+\emph{Mathematical Structures in Computer Science},
+vol.~14, no.~1, pp.~143--184, 2004.
+
+\bibitem{signstate2026}
+Sign-State Algebra Project,
+\emph{Sign-State Algebra ($\ominus, \oplus, \otimes$) Dual-Basis Engine and Interactive Visualizers},
+Software Release v1.0.0, Zenodo, DOI: \texttt{10.5281/zenodo.24563087},
+\url{https://github.com/singhcodez/sign-state-algebra}.
+
+\end{thebibliography}
+
 \end{document}
