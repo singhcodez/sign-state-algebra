@@ -544,8 +544,7 @@ private renderBenchmarkResults(totalSamples: number, rows: BenchmarkRow[]): void
       this.runBenchmark(5_000_000);
       return;
     }
-
-    const lines = this.lastRows.map(
+   const lines = this.lastRows.map(
       (r) =>
         `${r.label.replace(/^\d+\.\s*/, '')} & ${r.opsPerSample} & ${r.elapsedMs.toFixed(2)}~ms & ${r.throughputMPerSec.toFixed(2)}~M/s & ${r.speedupVsMatrix.toFixed(2)}$\\times$ \\\\`
     );
