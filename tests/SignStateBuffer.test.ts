@@ -45,10 +45,10 @@ describe('SignStateBuffer Vectorized SoA Engine', () => {
 
     for (let i = 0; i < count; i++) {
       const [ra, rb, rc, rd] = bufA.getCanonicalAt(i);
-      expect(ra).toBeCloseTo(expected[i].a, 10);
-      expect(rb).toBeCloseTo(expected[i].b, 10);
-      expect(rc).toBeCloseTo(expected[i].c, 10);
-      expect(rd).toBeCloseTo(expected[i].d, 10);
+      expect(ra).toBeCloseTo(expected[i].r, 10);
+      expect(rb).toBeCloseTo(expected[i].m, 10);
+      expect(rc).toBeCloseTo(expected[i].p, 10);
+      expect(rd).toBeCloseTo(expected[i].mp, 10);
     }
   });
 
@@ -96,7 +96,6 @@ describe('SignStateBuffer Vectorized SoA Engine', () => {
     expect(safeCopy.getCanonicalAt(1)).toEqual([1, 0, -1, 0]);
     expect(safeCopy.getCanonicalAt(3)).toEqual([0, 0, 0, 0]);
 
-    // Tikhonov damping stays finite and smooth on zero denominators
     const tikhonovCopy = SignStateBuffer.fromInterleaved(num.toInterleaved());
     tikhonovCopy.divideTikhonovBufferInPlace(den, 1e-4);
     const [a3, b3, c3, d3] = tikhonovCopy.getCanonicalAt(3);
@@ -116,7 +115,6 @@ describe('SignStateBuffer Vectorized SoA Engine', () => {
 
     buf.applyLorentzBoostInPlace(0.85);
     const [t, , x] = buf.getCanonicalAt(0);
-    // Spacetime interval t^2 - x^2 = 5^2 - 3^2 = 16 remains invariant
     expect(t * t - x * x).toBeCloseTo(16, 10);
   });
 });
